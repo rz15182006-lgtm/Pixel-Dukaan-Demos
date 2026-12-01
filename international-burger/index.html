@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>International Burger — Saddar, Rawalpindi</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:'Inter',sans-serif; background:#FFF8EC; color:#33241A; }
+  .demo-bar { background:#33241A; color:#FFC53D; text-align:center; padding:8px; font-size:12px; letter-spacing:2px; text-transform:uppercase; font-weight:700; }
+  header { background:#D92B2B; padding:16px 6%; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; }
+  .logo { font-family:'Archivo',sans-serif; font-size:24px; color:#fff; letter-spacing:.5px; }
+  .logo span { color:#FFC53D; }
+  .logo small { display:block; font-family:'Inter',sans-serif; font-size:10px; letter-spacing:3px; color:#FFD9D9; }
+  nav { display:flex; flex-wrap:wrap; gap:8px 18px; align-items:center; }
+  nav a { color:#fff; text-decoration:none; font-size:14px; font-weight:500; }
+  .wa-btn { background:#25D366; color:#fff !important; padding:9px 18px; border-radius:999px; font-weight:600; }
+  .hero { background:linear-gradient(150deg,#FFC53D 0%,#FF9E2C 55%,#F07B1D 100%); padding:64px 6% 56px; text-align:center; }
+  .hero .tag { letter-spacing:3px; font-size:12px; color:#8A3B00; text-transform:uppercase; font-weight:800; }
+  .hero h1 { font-family:'Archivo',sans-serif; font-size:48px; margin:14px 0 10px; line-height:1.12; color:#33241A; }
+  .hero h1 span { color:#D92B2B; }
+  .hero p { max-width:540px; margin:0 auto; line-height:1.7; color:#5C3A17; font-weight:500; }
+  .rating { display:inline-block; margin-top:18px; background:#33241A; color:#FFC53D; padding:8px 18px; border-radius:999px; font-size:14px; font-weight:700; }
+  .cta-row { margin-top:26px; display:flex; gap:12px; justify-content:center; flex-wrap:wrap; }
+  .btn { padding:13px 28px; border-radius:999px; text-decoration:none; font-weight:700; font-size:15px; }
+  .btn-red { background:#D92B2B; color:#fff; }
+  .btn-dark { background:#33241A; color:#FFC53D; }
+  .trust { background:#D92B2B; color:#FFE1E1; display:flex; flex-wrap:wrap; justify-content:space-around; padding:20px 6%; text-align:center; gap:10px; font-size:14px; }
+  .trust b { color:#fff; display:block; font-family:'Archivo',sans-serif; font-size:16px; }
+  section { padding:56px 6%; }
+  h2 { font-family:'Archivo',sans-serif; font-size:32px; text-align:center; color:#33241A; }
+  h2 span { color:#D92B2B; }
+  .sub { text-align:center; color:#A07B52; margin:10px 0 34px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:20px; }
+  .dish { background:#fff; border-radius:16px; padding:22px; box-shadow:0 6px 18px rgba(51,36,26,.09); border-bottom:5px solid #FFC53D; }
+  .dish .ic { font-size:28px; }
+  .dish h3 { font-size:16px; margin:10px 0 8px; }
+  .dish p { font-size:13.5px; color:#7A6248; line-height:1.6; }
+  .about { background:#fff; border-radius:20px; padding:36px; box-shadow:0 6px 18px rgba(51,36,26,.09); max-width:860px; margin:0 auto; }
+  .about h3 { font-family:'Archivo',sans-serif; color:#33241A; font-size:24px; margin-bottom:12px; }
+  .about p { line-height:1.8; color:#5C4A38; }
+  .contact { background:#33241A; color:#FFE9C2; border-radius:20px; padding:40px; text-align:center; max-width:860px; margin:0 auto; }
+  .contact h3 { font-family:'Archivo',sans-serif; color:#FFC53D; font-size:26px; margin-bottom:14px; }
+  .contact p { line-height:2; }
+  .contact b { color:#FFC53D; }
+  footer { text-align:center; padding:22px; font-size:13px; color:#A07B52; }
+  .float-call { position:fixed; right:18px; bottom:18px; background:#D92B2B; color:#fff; padding:13px 20px; border-radius:999px; text-decoration:none; font-weight:700; font-size:14px; box-shadow:0 10px 22px rgba(0,0,0,.25); }
+  @media (max-width:680px){ .hero h1{font-size:34px;} header{justify-content:center; text-align:center;} nav{justify-content:center;} section{padding:40px 5%;} }
+</style>
+</head>
+<body>
+<div class="demo-bar">Demo Website — Made by Pixel Dukaan</div>
+<header>
+  <div class="logo">INTERNATIONAL <span>BURGER</span><small>SADDAR · RAWALPINDI</small></div>
+  <nav>
+    <a href="#">Home</a><a href="#menu">Menu</a><a href="#about">About</a><a href="#contact">Contact</a>
+    <a class="wa-btn" href="tel:+92515513293">Call to Order</a>
+  </nav>
+</header>
+
+<div class="hero">
+  <div class="tag">Saddar · Rawalpindi · Open 12 PM – 1 AM</div>
+  <h1>Big Burgers.<br><span>Bigger Taste.</span></h1>
+  <p>Juicy grilled burgers, crispy fries and thick shakes — Saddar's favourite fast-food stop, open till late.</p>
+  <div class="rating">★ 4.5 RATING · GOOGLE REVIEWS</div>
+  <div class="cta-row">
+    <a class="btn btn-red" href="#menu">See the Menu</a>
+    <a class="btn btn-dark" href="tel:+92515513293">📞 051 5513293</a>
+  </div>
+</div>
+
+<div class="trust">
+  <div><b>Open Late</b>12 PM – 1 AM daily</div>
+  <div><b>Fresh &amp; Hot</b>made on order</div>
+  <div><b>Budget Friendly</b>full taste, fair price</div>
+  <div><b>Heart of Saddar</b>easy to reach</div>
+</div>
+
+<section id="menu">
+  <h2>The <span>Menu</span></h2>
+  <p class="sub">The items International Burger is famous for — call for today's full menu and deals.</p>
+  <div class="grid">
+    <div class="dish"><div class="ic">🍔</div><h3>The Famous Burger</h3><p>Our signature beef burger — the one Saddar keeps coming back for.</p></div>
+    <div class="dish"><div class="ic">🍗</div><h3>Chicken Burger</h3><p>Crispy fried chicken fillet, fresh bun, crunchy lettuce and special sauce.</p></div>
+    <div class="dish"><div class="ic">🍟</div><h3>Burger &amp; Fries Combo</h3><p>Your favourite burger with a side of golden, crispy fries.</p></div>
+    <div class="dish"><div class="ic">🥤</div><h3>Thick Shakes</h3><p>Cold, creamy shakes — the perfect partner for a hot burger.</p></div>
+    <div class="dish"><div class="ic">🌯</div><h3>Wraps &amp; More</h3><p>Ask in-store for wraps, sandwiches and seasonal specials.</p></div>
+    <div class="dish"><div class="ic">👨‍👩‍👧</div><h3>Family Deals</h3><p>Value deals for the whole family — call ahead and skip the wait.</p></div>
+  </div>
+</section>
+
+<section id="about" style="padding-top:0;">
+  <div class="about">
+    <h3>About International Burger</h3>
+    <p>Tucked in busy Saddar, Rawalpindi, International Burger has earned a 4.5-star reputation for one simple reason: honest, tasty fast food at prices everyone can afford. Whether it is a quick lunch, a late-night craving or a family treat, the grill is always on — from noon to 1 AM.</p>
+  </div>
+</section>
+
+<section id="contact" style="padding-top:0;">
+  <div class="contact">
+    <h3>Order Now</h3>
+    <p>📍 Saddar, Rawalpindi<br>📞 <b>051 5513293</b><br>🕐 Open Daily: 12:00 PM – 1:00 AM</p>
+  </div>
+</section>
+
+<footer>International Burger · Saddar, Rawalpindi · Demo by Pixel Dukaan</footer>
+<a class="float-call" href="tel:+92515513293">📞 Call to Order</a>
+</body>
+</html>
