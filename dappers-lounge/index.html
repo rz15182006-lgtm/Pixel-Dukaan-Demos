@@ -170,5 +170,65 @@
 
 <footer>Dappers Lounge · Commercial Market, Rawalpindi · Demo by Pixel Dukaan</footer>
 <a class="float-wa" href="https://wa.me/923105555689?text=Assalam-o-Alaikum!%20I%20want%20to%20book%20an%20appointment%20at%20Dappers%20Lounge." target="_blank">💬 Book Now</a>
+
+<style>
+  .rv { opacity:0; transform:translateY(38px); transition:opacity .85s ease, transform .85s cubic-bezier(.2,.7,.2,1); transition-delay:var(--d,0s); }
+  .rv-l { transform:translateX(-46px); } .rv-r { transform:translateX(46px); }
+  .rv.in { opacity:1; transform:none; }
+  @keyframes fadeUp { from { opacity:0; transform:translateY(30px); } to { opacity:1; transform:none; } }
+  .hero-content > *, .hero-text > * { animation:fadeUp .9s cubic-bezier(.2,.7,.2,1) both; }
+  .hero-content > *:nth-child(2), .hero-text > *:nth-child(2) { animation-delay:.12s; }
+  .hero-content > *:nth-child(3), .hero-text > *:nth-child(3) { animation-delay:.24s; }
+  .hero-content > *:nth-child(4), .hero-text > *:nth-child(4) { animation-delay:.36s; }
+  .hero-content > *:nth-child(5), .hero-text > *:nth-child(5) { animation-delay:.48s; }
+  @keyframes kenburns { from { transform:scale(1) translateY(0); } to { transform:scale(1.09) translateY(-8px); } }
+  .hero img.bg, .hero-img img { animation:kenburns 16s ease-in-out infinite alternate; }
+  .tilt { transform-style:preserve-3d; will-change:transform; transition:transform .3s ease, box-shadow .3s ease; }
+  .feat, .faq div, .prow { transition:transform .3s ease, box-shadow .3s ease; }
+  .feat:hover { transform:translateY(-5px); }
+  .btn, .wa-btn, .float-wa { transition:transform .25s ease, box-shadow .25s ease; }
+  .btn:hover, .wa-btn:hover, .float-wa:hover { transform:translateY(-2px); }
+  @media (prefers-reduced-motion: reduce) { .rv { opacity:1 !important; transform:none !important; transition:none; } .hero img.bg, .hero-img img, .hero-content > *, .hero-text > * { animation:none !important; } }
+</style>
+<script>
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var targets = document.querySelectorAll('section .kicker, section h2, .sub, .prow, .feat, .faq > div, .bridal, .groom, .gallery figure, .gallery .tile, .stat, .contact, .split .pic, .split .txt, .strip');
+  targets.forEach(function(el, i){
+    el.classList.add('rv');
+    el.style.setProperty('--d', (i % 4) * 0.09 + 's');
+    if (el.classList.contains('pic')) el.classList.add('rv-l');
+    if (el.classList.contains('txt')) el.classList.add('rv-r');
+  });
+  if (reduce) { targets.forEach(function(el){ el.classList.add('in'); }); }
+  else {
+    var io = new IntersectionObserver(function(es){ es.forEach(function(en){ if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } }); }, { threshold: 0.1 });
+    targets.forEach(function(el){ io.observe(el); });
+  }
+  // 3D tilt on cards (mouse devices only)
+  if (window.matchMedia('(pointer: fine)').matches && !reduce) {
+    document.querySelectorAll('.feat, .gallery figure, .stat').forEach(function(card){
+      card.classList.add('tilt');
+      card.addEventListener('mousemove', function(e){
+        var r = card.getBoundingClientRect();
+        var rx = ((e.clientY - r.top) / r.height - 0.5) * -8;
+        var ry = ((e.clientX - r.left) / r.width - 0.5) * 8;
+        card.style.transform = 'perspective(700px) rotateX(' + rx + 'deg) rotateY(' + ry + 'deg)';
+      });
+      card.addEventListener('mouseleave', function(){ card.style.transform = ''; });
+    });
+    // Gentle parallax on hero text while scrolling
+    var heroText = document.querySelector('.hero-content, .hero-text');
+    var hero = document.querySelector('.hero');
+    if (heroText && hero) {
+      window.addEventListener('scroll', function(){
+        var y = window.scrollY;
+        if (y < hero.offsetHeight) heroText.style.transform = 'translateY(' + y * 0.14 + 'px)';
+      }, { passive: true });
+    }
+  }
+})();
+</script>
+
 </body>
 </html>
