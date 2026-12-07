@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Marco Polo Restaurant — The Mall Road, Rawalpindi</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,800;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:'Inter',sans-serif; background:#FBF7F0; color:#2B2118; }
+  .demo-bar { background:#7A1F1F; color:#F5D98B; text-align:center; padding:8px; font-size:12px; letter-spacing:2px; text-transform:uppercase; }
+  header { background:#211712; padding:16px 6%; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; position:sticky; top:0; z-index:50; }
+  .logo { font-family:'Playfair Display',serif; font-size:26px; color:#F5D98B; }
+  .logo small { display:block; font-family:'Inter',sans-serif; font-size:10px; letter-spacing:3px; color:#CBB99B; }
+  nav { display:flex; flex-wrap:wrap; gap:8px 18px; align-items:center; }
+  nav a { color:#EDE3D0; text-decoration:none; font-size:14px; font-weight:500; }
+  .wa-btn { background:#25D366; color:#fff !important; padding:9px 18px; border-radius:999px; font-weight:600; }
+  .hero { background:linear-gradient(120deg,#2A130E 0%,#4A1710 60%,#6E1F16 100%); color:#FBF3E4; padding:64px 6%; display:flex; flex-wrap:wrap; align-items:center; gap:44px; }
+  .hero-text { flex:1 1 380px; }
+  .hero-text .tag { letter-spacing:3px; font-size:12px; color:#F5D98B; text-transform:uppercase; font-weight:700; }
+  .hero-text h1 { font-family:'Playfair Display',serif; font-size:50px; line-height:1.12; margin:16px 0 14px; }
+  .hero-text h1 em { color:#F5D98B; }
+  .hero-text p { line-height:1.75; color:#E8D9BE; max-width:480px; }
+  .rating { display:inline-block; margin-top:20px; background:rgba(245,217,139,.14); border:1px solid rgba(245,217,139,.4); padding:9px 18px; border-radius:999px; font-size:14px; }
+  .rating b { color:#F5D98B; }
+  .cta-row { margin-top:26px; display:flex; gap:12px; flex-wrap:wrap; }
+  .btn { padding:14px 30px; border-radius:999px; text-decoration:none; font-weight:600; font-size:15px; }
+  .btn-gold { background:#F5D98B; color:#3A1414; }
+  .btn-line { border:1.5px solid #F5D98B; color:#F5D98B; }
+  .hero-img { flex:1 1 340px; }
+  .hero-img img { width:100%; border-radius:14px; border:6px solid #F5D98B; box-shadow:0 30px 60px rgba(0,0,0,.45); display:block; }
+  .strip { background:#F5D98B; color:#3A1414; overflow:hidden; white-space:nowrap; padding:11px 0; font-weight:700; font-size:13.5px; letter-spacing:1.5px; text-transform:uppercase; }
+  .strip span { margin:0 26px; }
+  section { padding:64px 6%; }
+  .kicker { text-align:center; letter-spacing:3px; font-size:12px; color:#A83232; text-transform:uppercase; font-weight:700; }
+  h2 { font-family:'Playfair Display',serif; font-size:34px; text-align:center; color:#3A1414; margin-top:8px; }
+  .sub { text-align:center; color:#8A7A63; margin:10px 0 38px; }
+  .menu-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(330px,1fr)); gap:8px 44px; max-width:1020px; margin:0 auto; }
+  .item { padding:16px 4px; border-bottom:1px solid #EBDFC9; }
+  .item .row { display:flex; align-items:baseline; gap:10px; }
+  .item h3 { font-size:16.5px; color:#3A1414; white-space:nowrap; }
+  .item .dots { flex:1; border-bottom:2px dotted #CBB99B; }
+  .item .tag2 { font-size:11px; font-weight:700; color:#A83232; letter-spacing:1px; white-space:nowrap; }
+  .item p { font-size:13.5px; color:#7A6A54; line-height:1.6; margin-top:5px; }
+  .split { display:flex; flex-wrap:wrap; gap:40px; align-items:center; max-width:1080px; margin:0 auto; }
+  .split .txt { flex:1 1 360px; }
+  .split h3 { font-family:'Playfair Display',serif; font-size:28px; color:#3A1414; margin-bottom:14px; text-align:left; }
+  .split p { line-height:1.85; color:#5C4C39; margin-bottom:14px; }
+  .stats { display:flex; gap:14px; flex-wrap:wrap; margin-top:20px; }
+  .stat { background:#fff; border:1px solid #EBDFC9; border-radius:12px; padding:16px 20px; text-align:center; flex:1; min-width:110px; }
+  .stat b { font-family:'Playfair Display',serif; font-size:24px; color:#7A1F1F; display:block; }
+  .stat small { font-size:11.5px; color:#8A7A63; letter-spacing:1px; text-transform:uppercase; }
+  .split .pic { flex:1 1 320px; }
+  .split .pic img { width:100%; height:340px; object-fit:cover; object-position:center 70%; border-radius:14px; display:block; box-shadow:0 18px 36px rgba(43,33,24,.18); }
+  .feats { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:20px; max-width:1080px; margin:0 auto; }
+  .feat { background:#211712; color:#EDE3D0; border-radius:14px; padding:28px 24px; }
+  .feat .ic { font-size:26px; }
+  .feat h3 { font-family:'Playfair Display',serif; color:#F5D98B; font-size:18px; margin:12px 0 8px; }
+  .feat p { font-size:13.5px; line-height:1.65; color:#CBBfa9; color:#CBBFA9; }
+  .faq { max-width:760px; margin:0 auto; }
+  .faq div { background:#fff; border:1px solid #EBDFC9; border-radius:12px; padding:20px 22px; margin-bottom:12px; }
+  .faq h4 { font-size:15px; color:#3A1414; margin-bottom:6px; }
+  .faq p { font-size:13.5px; color:#7A6A54; line-height:1.65; }
+  .contact { background:linear-gradient(120deg,#2A130E,#6E1F16); color:#FBF3E4; border-radius:20px; padding:48px 40px; text-align:center; max-width:900px; margin:0 auto; }
+  .contact h3 { font-family:'Playfair Display',serif; color:#F5D98B; font-size:30px; margin-bottom:14px; }
+  .contact p { line-height:2; color:#E8D9BE; }
+  .contact b { color:#F5D98B; }
+  footer { text-align:center; padding:24px; font-size:13px; color:#8A7A63; }
+  .float-wa { position:fixed; right:18px; bottom:18px; background:#25D366; color:#fff; padding:13px 20px; border-radius:999px; text-decoration:none; font-weight:700; font-size:14px; box-shadow:0 10px 22px rgba(0,0,0,.25); z-index:60; }
+  @media (max-width:680px){ .hero{padding:44px 5%;} .hero-text h1{font-size:35px;} header{justify-content:center; text-align:center;} nav{justify-content:center;} section{padding:44px 5%;} .item h3{white-space:normal;} }
+</style>
+</head>
+<body>
+<div class="demo-bar">Demo Website — Made by Pixel Dukaan</div>
+<header>
+  <div class="logo">Marco Polo<small>RESTAURANT · RAWALPINDI</small></div>
+  <nav>
+    <a href="#">Home</a><a href="#menu">Menu</a><a href="#story">Our Story</a><a href="#visit">Visit</a>
+    <a class="wa-btn" href="https://wa.me/923003923786?text=Assalam-o-Alaikum!%20I%20want%20to%20book%20a%20table%20at%20Marco%20Polo." target="_blank">Book on WhatsApp</a>
+  </nav>
+</header>
+
+<div class="hero">
+  <div class="hero-text">
+    <div class="tag">Est. on The Mall Road · Saddar</div>
+    <h1>Where Rawalpindi<br>Comes to <em>Dine</em></h1>
+    <p>Continental steaks, wok-fresh Chinese and full-flavoured desi classics — three kitchens, one table, in the heart of Saddar. Bring the family; we will handle the rest.</p>
+    <div class="rating">★ <b>4.1 Rated</b> · 112+ Google Reviews</div>
+    <div class="cta-row">
+      <a class="btn btn-gold" href="#menu">Explore the Menu</a>
+      <a class="btn btn-line" href="tel:+923003923786">0300 3923786</a>
+    </div>
+  </div>
+  <div class="hero-img"><img src="%%HERO%%" alt="Marco Polo signature dishes"></div>
+</div>
+
+<div class="strip"><span>Family Dining</span>✦<span>Continental</span>✦<span>Chinese</span>✦<span>Desi</span>✦<span>BBQ &amp; Grill</span>✦<span>The Mall Road</span>✦</div>
+
+<section id="menu">
+  <div class="kicker">From Our Kitchens</div>
+  <h2>Chef's Specials</h2>
+  <p class="sub">The dishes our regulars order without even opening the menu. Full menu &amp; prices at the restaurant.</p>
+  <div class="menu-grid">
+    <div class="item"><div class="row"><h3>Chicken Steak — House Sauce</h3><div class="dots"></div><span class="tag2">SIGNATURE</span></div><p>Grilled chicken steak under the chef's special sauce, with sautéed vegetables and fries.</p></div>
+    <div class="item"><div class="row"><h3>Sizzling Platter</h3><div class="dots"></div><span class="tag2">HOT</span></div><p>A sizzling mix of grilled meats and vegetables, served smoking at your table.</p></div>
+    <div class="item"><div class="row"><h3>Chicken Chow Mein</h3><div class="dots"></div><span class="tag2">CHINESE</span></div><p>Wok-tossed noodles with chicken, crunchy vegetables and our classic Chinese seasoning.</p></div>
+    <div class="item"><div class="row"><h3>Chicken Manchurian + Rice</h3><div class="dots"></div><span class="tag2">CHINESE</span></div><p>Batter-fried chicken in a rich garlic sauce, paired with egg fried rice.</p></div>
+    <div class="item"><div class="row"><h3>Chicken Karahi</h3><div class="dots"></div><span class="tag2">DESI</span></div><p>Tomato, green chillies and ginger — cooked fresh in the wok, the proper desi way.</p></div>
+    <div class="item"><div class="row"><h3>Special Biryani</h3><div class="dots"></div><span class="tag2">DESI</span></div><p>Layered, fragrant and generously spiced — with raita and salad on the side.</p></div>
+    <div class="item"><div class="row"><h3>Seekh Kabab (4 Pcs)</h3><div class="dots"></div><span class="tag2">BBQ</span></div><p>Hand-rolled kababs grilled over open flame, served with naan and mint chutney.</p></div>
+    <div class="item"><div class="row"><h3>Hot &amp; Sour Soup</h3><div class="dots"></div><span class="tag2">STARTER</span></div><p>The perfect opening — peppery, tangy and loaded with chicken and vegetables.</p></div>
+  </div>
+</section>
+
+<section id="story" style="padding-top:0;">
+  <div class="split">
+    <div class="txt">
+      <h3>A Mall Road Institution</h3>
+      <p>Some restaurants feed you. Marco Polo hosts you. Sitting on The Mall Road in Saddar, we have been the easy answer to "where should we eat?" for families, travellers and office-goers across Rawalpindi.</p>
+      <p>Our secret is simple: a menu wide enough for everyone's mood, portions that respect your money, and a kitchen that treats a Tuesday lunch with the same care as a family dawat.</p>
+      <div class="stats">
+        <div class="stat"><b>4.1★</b><small>Google Rating</small></div>
+        <div class="stat"><b>112+</b><small>Reviews</small></div>
+        <div class="stat"><b>3</b><small>Cuisines</small></div>
+      </div>
+    </div>
+    <div class="pic"><img src="%%HERO%%" alt="Dining at Marco Polo"></div>
+  </div>
+</section>
+
+<section style="padding-top:0;">
+  <div class="kicker">The Experience</div>
+  <h2 style="margin-bottom:38px;">Why Guests Return</h2>
+  <div class="feats">
+    <div class="feat"><div class="ic">👨‍👩‍👧‍👦</div><h3>Family First</h3><p>Comfortable family seating and a menu where grandparents and kids both find their favourite.</p></div>
+    <div class="feat"><div class="ic">🍽️</div><h3>Three Kitchens</h3><p>Continental, Chinese and Desi — cooked by separate specialists, not one-size-fits-all.</p></div>
+    <div class="feat"><div class="ic">💰</div><h3>Honest Prices</h3><p>Mall Road location, Saddar-friendly billing. Full taste without the fine-dining shock.</p></div>
+    <div class="feat"><div class="ic">📍</div><h3>Easy to Reach</h3><p>Right on The Mall Road — minutes from anywhere in Saddar and Cantt.</p></div>
+  </div>
+</section>
+
+<section style="padding-top:0;">
+  <div class="kicker">Good to Know</div>
+  <h2 style="margin-bottom:34px;">Questions</h2>
+  <div class="faq">
+    <div><h4>Do I need to book a table?</h4><p>Walk-ins are welcome, but for family dinners and weekends a quick WhatsApp booking on 0300 3923786 saves your wait.</p></div>
+    <div><h4>Can you host a small event or dawat?</h4><p>Yes — talk to us on WhatsApp and we will arrange seating and a set menu for your group.</p></div>
+    <div><h4>Where exactly are you located?</h4><p>On The Mall Road, Saddar, Rawalpindi — search "Marco Polo Restaurant" on Google Maps and you will reach our door.</p></div>
+  </div>
+</section>
+
+<section id="visit" style="padding-top:0;">
+  <div class="contact">
+    <h3>Reserve Your Table</h3>
+    <p>📍 The Mall Road, Saddar, Rawalpindi<br>📞 <b>0300 3923786</b><br>Message us on WhatsApp — bookings, events and group dinners.</p>
+    <div class="cta-row" style="justify-content:center;">
+      <a class="btn btn-gold" href="https://wa.me/923003923786" target="_blank">Book on WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<footer>Marco Polo Restaurant · The Mall Road, Rawalpindi · Demo by Pixel Dukaan</footer>
+<a class="float-wa" href="https://wa.me/923003923786?text=Assalam-o-Alaikum!%20I%20want%20to%20book%20a%20table%20at%20Marco%20Polo." target="_blank">💬 Book a Table</a>
+
+<style>
+  .rv { opacity:0; transform:translateY(38px); transition:opacity .85s ease, transform .85s cubic-bezier(.2,.7,.2,1); transition-delay:var(--d,0s); }
+  .rv-l { transform:translateX(-46px); } .rv-r { transform:translateX(46px); }
+  .rv.in { opacity:1; transform:none; }
+  @keyframes fadeUp { from { opacity:0; transform:translateY(30px); } to { opacity:1; transform:none; } }
+  .hero-content > *, .hero-text > * { animation:fadeUp .9s cubic-bezier(.2,.7,.2,1) both; }
+  .hero-content > *:nth-child(2), .hero-text > *:nth-child(2) { animation-delay:.12s; }
+  .hero-content > *:nth-child(3), .hero-text > *:nth-child(3) { animation-delay:.24s; }
+  .hero-content > *:nth-child(4), .hero-text > *:nth-child(4) { animation-delay:.36s; }
+  .hero-content > *:nth-child(5), .hero-text > *:nth-child(5) { animation-delay:.48s; }
+  @keyframes kenburns { from { transform:scale(1) translateY(0); } to { transform:scale(1.09) translateY(-8px); } }
+  .hero img.bg, .hero-img img { animation:kenburns 16s ease-in-out infinite alternate; }
+  .tilt { transform-style:preserve-3d; will-change:transform; transition:transform .3s ease, box-shadow .3s ease; }
+  .feat, .faq div, .prow { transition:transform .3s ease, box-shadow .3s ease; }
+  .feat:hover { transform:translateY(-5px); }
+  .btn, .wa-btn, .float-wa { transition:transform .25s ease, box-shadow .25s ease; }
+  .btn:hover, .wa-btn:hover, .float-wa:hover { transform:translateY(-2px); }
+  @media (prefers-reduced-motion: reduce) { .rv { opacity:1 !important; transform:none !important; transition:none; } .hero img.bg, .hero-img img, .hero-content > *, .hero-text > * { animation:none !important; } }
+</style>
+<script>
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var targets = document.querySelectorAll('section .kicker, section h2, .sub, .prow, .feat, .faq > div, .bridal, .groom, .gallery figure, .gallery .tile, .stat, .contact, .split .pic, .split .txt, .strip, .menu-grid .item');
+  targets.forEach(function(el, i){
+    el.classList.add('rv');
+    el.style.setProperty('--d', (i % 4) * 0.09 + 's');
+    if (el.classList.contains('pic')) el.classList.add('rv-l');
+    if (el.classList.contains('txt')) el.classList.add('rv-r');
+  });
+  if (reduce) { targets.forEach(function(el){ el.classList.add('in'); }); }
+  else {
+    var io = new IntersectionObserver(function(es){ es.forEach(function(en){ if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } }); }, { threshold: 0.1 });
+    targets.forEach(function(el){ io.observe(el); });
+  }
+  // 3D tilt on cards (mouse devices only)
+  if (window.matchMedia('(pointer: fine)').matches && !reduce) {
+    document.querySelectorAll('.feat, .gallery figure, .stat').forEach(function(card){
+      card.classList.add('tilt');
+      card.addEventListener('mousemove', function(e){
+        var r = card.getBoundingClientRect();
+        var rx = ((e.clientY - r.top) / r.height - 0.5) * -8;
+        var ry = ((e.clientX - r.left) / r.width - 0.5) * 8;
+        card.style.transform = 'perspective(700px) rotateX(' + rx + 'deg) rotateY(' + ry + 'deg)';
+      });
+      card.addEventListener('mouseleave', function(){ card.style.transform = ''; });
+    });
+    // Gentle parallax on hero text while scrolling
+    var heroText = document.querySelector('.hero-content, .hero-text');
+    var hero = document.querySelector('.hero');
+    if (heroText && hero) {
+      window.addEventListener('scroll', function(){
+        var y = window.scrollY;
+        if (y < hero.offsetHeight) heroText.style.transform = 'translateY(' + y * 0.14 + 'px)';
+      }, { passive: true });
+    }
+  }
+})();
+</script>
+</body>
+</html>
